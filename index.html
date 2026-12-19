@@ -57,7 +57,59 @@
       width: 100%;
       max-width: 820px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 16px 16px 40px;
+    }
+
+    /* Top Language Switcher */
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      min-height: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      background: var(--bg-soft);
+      color: var(--primary);
+    }
+
+    .lang-btn:focus-visible {
+      outline: 2px solid var(--primary-mid);
+      outline-offset: 2px;
+    }
+
+    .lang-btn.is-active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 76, 117, 0.22);
     }
 
     /* Header / Clinic Identity */
@@ -226,7 +278,7 @@
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       background: var(--bg-soft);
-      border-right: 4px solid var(--primary-mid);
+      border-inline-start: 4px solid var(--primary-mid);
       color: var(--text-main);
       font-weight: 600;
       font-size: 0.96rem;
@@ -392,7 +444,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      text-align: right;
+      text-align: start;
     }
 
     .meta-box {
@@ -492,12 +544,26 @@
       margin: 18px 0 0;
       font-size: 0.82rem;
       color: rgba(255, 255, 255, 0.75);
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     /* Responsive Adjustments */
     @media (max-width: 680px) {
       .container {
-        padding: 14px 12px 28px;
+        padding: 12px 12px 28px;
+      }
+
+      .lang-switcher {
+        width: 100%;
+        border-radius: 16px;
+        padding: 5px;
+      }
+
+      .lang-btn {
+        flex: 1 1 auto;
+        padding: 8px 10px;
+        font-size: 0.84rem;
       }
 
       .hero-card,
@@ -522,6 +588,10 @@
     @media print {
       body {
         background: #ffffff;
+      }
+
+      .lang-bar {
+        display: none;
       }
 
       .container {
@@ -556,6 +626,15 @@
 </head>
 <body>
   <main class="container">
+    <!-- Top Language Switcher -->
+    <nav class="lang-bar" aria-label="Language switcher">
+      <div class="lang-switcher" role="group" aria-label="اختيار اللغة">
+        <button type="button" class="lang-btn is-active" data-lang="ar" aria-pressed="true" dir="rtl">العربية</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" dir="ltr">English</button>
+        <button type="button" class="lang-btn" data-lang="ku" aria-pressed="false" dir="rtl">کوردی - بادینی</button>
+      </div>
+    </nav>
+
     <!-- Top Header / Clinic Branding -->
     <header class="hero-card">
       <div class="logo-wrap">
@@ -565,7 +644,7 @@
           class="clinic-logo"
           onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='elits-logo.png.PNG';}else{this.style.display='none';document.getElementById('logo-fallback').style.display='flex';}"
         >
-        <div id="logo-fallback" class="logo-fallback" aria-label="شعار ELITE DENTAL CENTER">
+        <div id="logo-fallback" class="logo-fallback" aria-label="ELITE DENTAL CENTER">
           <svg width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <circle cx="32" cy="32" r="30" fill="#E5F1FA" stroke="#3282B8" stroke-width="2"/>
             <path d="M23 19C18.5 19 15 22.8 15 28C15 34.8 18.8 43.2 22.2 46.5C23.8 48 25.8 47.4 26.8 44.8L29.6 37.5C30.4 35.4 33.6 35.4 34.4 37.5L37.2 44.8C38.2 47.4 40.2 48 41.8 46.5C45.2 43.2 49 34.8 49 28C49 22.8 45.5 19 41 19C37.6 19 35.2 20.8 32 20.8C28.8 20.8 26.4 19 23 19Z" fill="#FFFFFF" stroke="#0F4C75" stroke-width="2.4" stroke-linejoin="round"/>
@@ -575,7 +654,7 @@
       </div>
 
       <h1 class="clinic-name">ELITE DENTAL CENTER</h1>
-      <p class="page-subtitle">تعليمات العناية بقالب التثبيت الشفاف (Retainer)</p>
+      <p class="page-subtitle" data-i18n="heroSubtitle">تعليمات العناية بقالب التثبيت الشفاف (Retainer)</p>
 
       <div class="hero-badges">
         <span class="badge">
@@ -589,7 +668,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 15.3 6.7 18.1l1-5.8L3.5 8.2l5.9-.9L12 2z"/>
           </svg>
-          دليل المريض بعد التقويم
+          <span data-i18n="heroGuideBadge">دليل المريض بعد التقويم</span>
         </span>
       </div>
     </header>
@@ -605,32 +684,32 @@
             </svg>
           </div>
           <div class="card-title-group">
-            <span class="step-label">القسم الأول</span>
-            <h2 id="sec-schedule" class="card-title">جدول ساعات ارتداء القالب</h2>
+            <span class="step-label" data-i18n="sec1Step">القسم الأول</span>
+            <h2 id="sec-schedule" class="card-title" data-i18n="sec1Title">جدول ساعات ارتداء القالب</h2>
           </div>
         </div>
 
-        <p class="lead-note">
+        <p class="lead-note" data-i18n="sec1Lead">
           يُعدّ قالب التثبيت خطوة أساسية طويلة الأمد للحفاظ على استقرار الأسنان والنتيجة النهائية للتقويم.
         </p>
 
         <div class="schedule-grid">
           <article class="schedule-item schedule-item--phase1">
-            <span class="schedule-hours">24 ساعة يوميًا</span>
-            <h3 class="schedule-period">الأشهر الثلاثة الأولى</h3>
-            <p class="schedule-desc">يُرتدى القالب لمدة 24 ساعة يوميًا (يُخلع فقط عند الأكل والشرب وتفريش الأسنان).</p>
+            <span class="schedule-hours" data-i18n="phase1Hours">24 ساعة يوميًا</span>
+            <h3 class="schedule-period" data-i18n="phase1Period">الأشهر الثلاثة الأولى</h3>
+            <p class="schedule-desc" data-i18n="phase1Desc">يُرتدى القالب لمدة 24 ساعة يوميًا (يُخلع فقط عند الأكل والشرب وتفريش الأسنان).</p>
           </article>
 
           <article class="schedule-item schedule-item--phase2">
-            <span class="schedule-hours">12 ساعة يوميًا</span>
-            <h3 class="schedule-period">الأشهر الثلاثة الثانية</h3>
-            <p class="schedule-desc">يُرتدى القالب لمدة 12 ساعة يوميًا.</p>
+            <span class="schedule-hours" data-i18n="phase2Hours">12 ساعة يوميًا</span>
+            <h3 class="schedule-period" data-i18n="phase2Period">الأشهر الثلاثة الثانية</h3>
+            <p class="schedule-desc" data-i18n="phase2Desc">يُرتدى القالب لمدة 12 ساعة يوميًا.</p>
           </article>
 
           <article class="schedule-item schedule-item--phase3">
-            <span class="schedule-hours">8 ساعات يوميًا</span>
-            <h3 class="schedule-period">بعد مرور 6 أشهر</h3>
-            <p class="schedule-desc">يُرتدى القالب لمدة 8 ساعات يوميًا أثناء وقت النوم.</p>
+            <span class="schedule-hours" data-i18n="phase3Hours">8 ساعات يوميًا</span>
+            <h3 class="schedule-period" data-i18n="phase3Period">بعد مرور 6 أشهر</h3>
+            <p class="schedule-desc" data-i18n="phase3Desc">يُرتدى القالب لمدة 8 ساعات يوميًا أثناء وقت النوم.</p>
           </article>
         </div>
       </section>
@@ -644,8 +723,8 @@
             </svg>
           </div>
           <div class="card-title-group">
-            <span class="step-label">القسم الثاني</span>
-            <h2 id="sec-cleaning" class="card-title">طريقة التنظيف والعناية اليومية</h2>
+            <span class="step-label" data-i18n="sec2Step">القسم الثاني</span>
+            <h2 id="sec-cleaning" class="card-title" data-i18n="sec2Title">طريقة التنظيف والعناية اليومية</h2>
           </div>
         </div>
 
@@ -656,7 +735,7 @@
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
             </span>
-            <p class="info-text">اغسل القالب يوميًا بفرشاة أسنان ناعمة وماء بارد أو فاتر فقط.</p>
+            <p class="info-text" data-i18n="sec2Item1">اغسل القالب يوميًا بفرشاة أسنان ناعمة وماء بارد أو فاتر فقط.</p>
           </li>
 
           <li class="info-item info-item--warn">
@@ -667,7 +746,7 @@
                 <line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
             </span>
-            <p class="info-text">تجنب الماء الحار تمامًا أثناء الغسل أو التعقيم لأن الحرارة تسبب تشوه القالب وتغيّر قياسه.</p>
+            <p class="info-text" data-i18n="sec2Item2">تجنب الماء الحار تمامًا أثناء الغسل أو التعقيم لأن الحرارة تسبب تشوه القالب وتغيّر قياسه.</p>
           </li>
 
           <li class="info-item info-item--tip">
@@ -678,7 +757,7 @@
                 <line x1="12" y1="8" x2="12.01" y2="8"/>
               </svg>
             </span>
-            <p class="info-text">يُفضّل تجنب معجون الأسنان الخشن حتى لا يسبب خدوشًا دقيقة تفقد القالب شفافيته، ويمكن استخدام منظفات القوالب الشفافة المخصصة.</p>
+            <p class="info-text" data-i18n="sec2Item3">يُفضّل تجنب معجون الأسنان الخشن حتى لا يسبب خدوشًا دقيقة تفقد القالب شفافيته، ويمكن استخدام منظفات القوالب الشفافة المخصصة.</p>
           </li>
         </ul>
       </section>
@@ -696,8 +775,8 @@
             </svg>
           </div>
           <div class="card-title-group">
-            <span class="step-label">القسم الثالث</span>
-            <h2 id="sec-eating" class="card-title">الأكل والشرب</h2>
+            <span class="step-label" data-i18n="sec3Step">القسم الثالث</span>
+            <h2 id="sec-eating" class="card-title" data-i18n="sec3Title">الأكل والشرب</h2>
           </div>
         </div>
 
@@ -709,7 +788,7 @@
                 <line x1="6" y1="6" x2="18" y2="18"/>
               </svg>
             </span>
-            <p class="info-text">انزع القالب دائمًا قبل تناول الطعام أو شرب المشروبات الساخنة أو الملونة أو الغازية (يُسمح بشرب الماء البارد أو الفاتر فقط أثناء ارتدائه).</p>
+            <p class="info-text" data-i18n="sec3Item1">انزع القالب دائمًا قبل تناول الطعام أو شرب المشروبات الساخنة أو الملونة أو الغازية (يُسمح بشرب الماء البارد أو الفاتر فقط أثناء ارتدائه).</p>
           </li>
 
           <li class="info-item">
@@ -718,7 +797,7 @@
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
             </span>
-            <p class="info-text">فرّش أسنانك ونظّف القالب قبل إعادته إلى الفم.</p>
+            <p class="info-text" data-i18n="sec3Item2">فرّش أسنانك ونظّف القالب قبل إعادته إلى الفم.</p>
           </li>
         </ul>
       </section>
@@ -734,8 +813,8 @@
             </svg>
           </div>
           <div class="card-title-group">
-            <span class="step-label">القسم الرابع</span>
-            <h2 id="sec-storage" class="card-title">الحفظ والتخزين</h2>
+            <span class="step-label" data-i18n="sec4Step">القسم الرابع</span>
+            <h2 id="sec-storage" class="card-title" data-i18n="sec4Title">الحفظ والتخزين</h2>
           </div>
         </div>
 
@@ -746,7 +825,7 @@
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
             </span>
-            <p class="info-text">احرص على وضع القالب داخل علبته الخاصة فور نزعه، واحمل العلبة معك دائمًا أينما ذهبت.</p>
+            <p class="info-text" data-i18n="sec4Item1">احرص على وضع القالب داخل علبته الخاصة فور نزعه، واحمل العلبة معك دائمًا أينما ذهبت.</p>
           </li>
 
           <li class="info-item info-item--warn">
@@ -756,7 +835,7 @@
                 <line x1="6" y1="6" x2="18" y2="18"/>
               </svg>
             </span>
-            <p class="info-text">لا تلف القالب أبدًا بمنديل ورقي (كلينكس) حتى لا يُرمى عن طريق الخطأ.</p>
+            <p class="info-text" data-i18n="sec4Item2">لا تلف القالب أبدًا بمنديل ورقي (كلينكس) حتى لا يُرمى عن طريق الخطأ.</p>
           </li>
 
           <li class="info-item info-item--warn">
@@ -767,7 +846,7 @@
                 <line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
             </span>
-            <p class="info-text">لا تترك العلبة داخل السيارة تحت أشعة الشمس أو بالقرب من أي مصدر حرارة، واحفظها بعيدًا عن متناول الأطفال والحيوانات الأليفة.</p>
+            <p class="info-text" data-i18n="sec4Item3">لا تترك العلبة داخل السيارة تحت أشعة الشمس أو بالقرب من أي مصدر حرارة، واحفظها بعيدًا عن متناول الأطفال والحيوانات الأليفة.</p>
           </li>
         </ul>
       </section>
@@ -781,8 +860,8 @@
             </svg>
           </div>
           <div class="card-title-group">
-            <span class="step-label">القسم الخامس</span>
-            <h2 id="sec-contact-clinic" class="card-title">متى تتواصل مع العيادة؟</h2>
+            <span class="step-label" data-i18n="sec5Step">القسم الخامس</span>
+            <h2 id="sec-contact-clinic" class="card-title" data-i18n="sec5Title">متى تتواصل مع العيادة؟</h2>
           </div>
         </div>
 
@@ -795,7 +874,7 @@
                 <line x1="12" y1="17" x2="12.01" y2="17"/>
               </svg>
             </span>
-            <p class="info-text">إذا لاحظت أن القالب أصبح ضيقًا جدًا أو لا يستقر في مكانه بالكامل، لا تضغط عليه بقوة حتى لا ينكسر، وتواصل معنا فورًا.</p>
+            <p class="info-text" data-i18n="sec5Item1">إذا لاحظت أن القالب أصبح ضيقًا جدًا أو لا يستقر في مكانه بالكامل، لا تضغط عليه بقوة حتى لا ينكسر، وتواصل معنا فورًا.</p>
           </li>
 
           <li class="info-item">
@@ -806,7 +885,7 @@
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
               </svg>
             </span>
-            <p class="info-text">عند كسر القالب أو ضياعه يرجى الاتصال بالعيادة مباشرة لعمل بديل في أسرع وقت.</p>
+            <p class="info-text" data-i18n="sec5Item2">عند كسر القالب أو ضياعه يرجى الاتصال بالعيادة مباشرة لعمل بديل في أسرع وقت.</p>
           </li>
 
           <li class="info-item info-item--tip">
@@ -817,7 +896,7 @@
                 <line x1="12" y1="8" x2="12.01" y2="8"/>
               </svg>
             </span>
-            <p class="info-text">عمل قالب تثبيت جديد (بدل تالف أو مفقود) يكون بأجور إضافية وتُدفع مسبقًا.</p>
+            <p class="info-text" data-i18n="sec5Item3">عمل قالب تثبيت جديد (بدل تالف أو مفقود) يكون بأجور إضافية وتُدفع مسبقًا.</p>
           </li>
         </ul>
       </section>
@@ -825,7 +904,7 @@
 
     <!-- Footer & Contact Info -->
     <footer class="footer-card">
-      <p class="wish-title">مع تمنياتنا لكم بدوام الابتسامة</p>
+      <p class="wish-title" data-i18n="wishTitle">مع تمنياتنا لكم بدوام الابتسامة</p>
 
       <div class="clinic-meta">
         <div class="meta-box">
@@ -837,7 +916,7 @@
             </svg>
           </span>
           <div>
-            <span class="meta-label">المركز</span>
+            <span class="meta-label" data-i18n="metaCenterLabel">المركز</span>
             <span class="meta-value ltr-inline">ELITE DENTAL CENTER</span>
           </div>
         </div>
@@ -850,7 +929,7 @@
             </svg>
           </span>
           <div>
-            <span class="meta-label">الموقع</span>
+            <span class="meta-label" data-i18n="metaLocationLabel">الموقع</span>
             <span class="meta-value ltr-inline">Duhok ~ Kro</span>
           </div>
         </div>
@@ -863,8 +942,8 @@
             </svg>
           </span>
           <div>
-            <span class="meta-label">أوقات الدوام</span>
-            <span class="meta-value">من السبت إلى الأربعاء، من 3:00 مساءً إلى 8:30 مساءً (الخميس والجمعة عطلة)</span>
+            <span class="meta-label" data-i18n="metaHoursLabel">أوقات الدوام</span>
+            <span class="meta-value" data-i18n="metaHoursValue">من السبت إلى الأربعاء، من 3:00 مساءً إلى 8:30 مساءً (الخميس والجمعة عطلة)</span>
           </div>
         </div>
 
@@ -875,7 +954,7 @@
             </svg>
           </span>
           <div>
-            <span class="meta-label">الهاتف / واتساب</span>
+            <span class="meta-label" data-i18n="metaPhoneLabel">الهاتف / واتساب</span>
             <span class="meta-value ltr-inline">009647507672324</span>
           </div>
         </div>
@@ -886,14 +965,14 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
-          <span>اتصال: <span class="ltr-inline">009647507672324</span></span>
+          <span><span data-i18n="btnCallPrefix">اتصال:</span> <span class="ltr-inline">009647507672324</span></span>
         </a>
 
         <a href="https://wa.me/9647507672324" target="_blank" rel="noopener noreferrer" class="action-btn btn-whatsapp">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.08c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.29.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/>
           </svg>
-          <span>واتساب: <span class="ltr-inline">009647507672324</span></span>
+          <span><span data-i18n="btnWhatsappPrefix">واتساب:</span> <span class="ltr-inline">009647507672324</span></span>
         </a>
 
         <a href="https://www.instagram.com/elite_.dental_center?lqvp=NHB1OHE0ZzU1c3hr" target="_blank" rel="noopener noreferrer" class="action-btn btn-instagram">
@@ -916,5 +995,190 @@
       <p class="copyright">ELITE DENTAL CENTER — Duhok ~ Kro</p>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const translations = {
+        ar: {
+          dir: "rtl",
+          lang: "ar",
+          pageTitle: "تعليمات العناية بقالب التثبيت | ELITE DENTAL CENTER",
+          logoAlt: "شعار ELITE DENTAL CENTER",
+          heroSubtitle: "تعليمات العناية بقالب التثبيت الشفاف (Retainer)",
+          heroGuideBadge: "دليل المريض بعد التقويم",
+          sec1Step: "القسم الأول",
+          sec1Title: "جدول ساعات ارتداء القالب",
+          sec1Lead: "يُعدّ قالب التثبيت خطوة أساسية طويلة الأمد للحفاظ على استقرار الأسنان والنتيجة النهائية للتقويم.",
+          phase1Hours: "24 ساعة يوميًا",
+          phase1Period: "الأشهر الثلاثة الأولى",
+          phase1Desc: "يُرتدى القالب لمدة 24 ساعة يوميًا (يُخلع فقط عند الأكل والشرب وتفريش الأسنان).",
+          phase2Hours: "12 ساعة يوميًا",
+          phase2Period: "الأشهر الثلاثة الثانية",
+          phase2Desc: "يُرتدى القالب لمدة 12 ساعة يوميًا.",
+          phase3Hours: "8 ساعات يوميًا",
+          phase3Period: "بعد مرور 6 أشهر",
+          phase3Desc: "يُرتدى القالب لمدة 8 ساعات يوميًا أثناء وقت النوم.",
+          sec2Step: "القسم الثاني",
+          sec2Title: "طريقة التنظيف والعناية اليومية",
+          sec2Item1: "اغسل القالب يوميًا بفرشاة أسنان ناعمة وماء بارد أو فاتر فقط.",
+          sec2Item2: "تجنب الماء الحار تمامًا أثناء الغسل أو التعقيم لأن الحرارة تسبب تشوه القالب وتغيّر قياسه.",
+          sec2Item3: "يُفضّل تجنب معجون الأسنان الخشن حتى لا يسبب خدوشًا دقيقة تفقد القالب شفافيته، ويمكن استخدام منظفات القوالب الشفافة المخصصة.",
+          sec3Step: "القسم الثالث",
+          sec3Title: "الأكل والشرب",
+          sec3Item1: "انزع القالب دائمًا قبل تناول الطعام أو شرب المشروبات الساخنة أو الملونة أو الغازية (يُسمح بشرب الماء البارد أو الفاتر فقط أثناء ارتدائه).",
+          sec3Item2: "فرّش أسنانك ونظّف القالب قبل إعادته إلى الفم.",
+          sec4Step: "القسم الرابع",
+          sec4Title: "الحفظ والتخزين",
+          sec4Item1: "احرص على وضع القالب داخل علبته الخاصة فور نزعه، واحمل العلبة معك دائمًا أينما ذهبت.",
+          sec4Item2: "لا تلف القالب أبدًا بمنديل ورقي (كلينكس) حتى لا يُرمى عن طريق الخطأ.",
+          sec4Item3: "لا تترك العلبة داخل السيارة تحت أشعة الشمس أو بالقرب من أي مصدر حرارة، واحفظها بعيدًا عن متناول الأطفال والحيوانات الأليفة.",
+          sec5Step: "القسم الخامس",
+          sec5Title: "متى تتواصل مع العيادة؟",
+          sec5Item1: "إذا لاحظت أن القالب أصبح ضيقًا جدًا أو لا يستقر في مكانه بالكامل، لا تضغط عليه بقوة حتى لا ينكسر، وتواصل معنا فورًا.",
+          sec5Item2: "عند كسر القالب أو ضياعه يرجى الاتصال بالعيادة مباشرة لعمل بديل في أسرع وقت.",
+          sec5Item3: "عمل قالب تثبيت جديد (بدل تالف أو مفقود) يكون بأجور إضافية وتُدفع مسبقًا.",
+          wishTitle: "مع تمنياتنا لكم بدوام الابتسامة",
+          metaCenterLabel: "المركز",
+          metaLocationLabel: "الموقع",
+          metaHoursLabel: "أوقات الدوام",
+          metaHoursValue: "من السبت إلى الأربعاء، من 3:00 مساءً إلى 8:30 مساءً (الخميس والجمعة عطلة)",
+          metaPhoneLabel: "الهاتف / واتساب",
+          btnCallPrefix: "اتصال:",
+          btnWhatsappPrefix: "واتساب:"
+        },
+        en: {
+          dir: "ltr",
+          lang: "en",
+          pageTitle: "Clear Retainer Care Instructions | ELITE DENTAL CENTER",
+          logoAlt: "ELITE DENTAL CENTER Logo",
+          heroSubtitle: "Clear Retainer Care Instructions",
+          heroGuideBadge: "Post-Orthodontic Patient Guide",
+          sec1Step: "Section 1",
+          sec1Title: "Wear Schedule",
+          sec1Lead: "A retainer is an essential long-term step to maintain tooth alignment and preserve the final orthodontic result.",
+          phase1Hours: "24 Hours / Day",
+          phase1Period: "First 3 Months",
+          phase1Desc: "Wear your retainer for 24 hours a day (remove only when eating, drinking, and brushing your teeth).",
+          phase2Hours: "12 Hours / Day",
+          phase2Period: "Second 3 Months",
+          phase2Desc: "Wear your retainer for 12 hours a day.",
+          phase3Hours: "8 Hours / Day",
+          phase3Period: "After 6 Months",
+          phase3Desc: "Wear your retainer for 8 hours a day while sleeping.",
+          sec2Step: "Section 2",
+          sec2Title: "Cleaning & Daily Care",
+          sec2Item1: "Wash your retainer daily with a soft toothbrush and cold or lukewarm water only.",
+          sec2Item2: "Never use hot water for washing or sterilizing, as heat warps the retainer and changes its fit.",
+          sec2Item3: "Avoid harsh or abrasive toothpaste so the retainer does not lose its shape, fit, or clarity; you may use dedicated clear retainer cleaners.",
+          sec3Step: "Section 3",
+          sec3Title: "Eating & Drinking",
+          sec3Item1: "Always remove your retainer before eating or drinking hot, colored, or carbonated beverages (only cold or lukewarm water is permitted while wearing it).",
+          sec3Item2: "Brush your teeth and wash your retainer before placing it back in your mouth.",
+          sec4Step: "Section 4",
+          sec4Title: "Storage & Protection",
+          sec4Item1: "Whenever you remove your retainer, place it in its dedicated case and carry the case with you wherever you go.",
+          sec4Item2: "Never wrap your retainer in a tissue or napkin so it is not accidentally thrown away.",
+          sec4Item3: "Do not leave the case inside a car under sunlight or near any heat source, and keep it out of reach of children and pets.",
+          sec5Step: "Section 5",
+          sec5Title: "When to Contact the Clinic?",
+          sec5Item1: "If you feel the retainer has become too tight or does not seat fully in place, do not force it so it does not break, and contact us immediately.",
+          sec5Item2: "If your retainer breaks or is lost, please call the clinic right away so we can make a replacement as soon as possible.",
+          sec5Item3: "Making a new retainer (to replace a broken or lost one) requires an additional fee paid in advance.",
+          wishTitle: "Wishing You a Lasting Smile",
+          metaCenterLabel: "Center",
+          metaLocationLabel: "Location",
+          metaHoursLabel: "Working Hours",
+          metaHoursValue: "Saturday to Wednesday, 3:00 PM to 8:30 PM (Thursday & Friday closed)",
+          metaPhoneLabel: "Phone / WhatsApp",
+          btnCallPrefix: "Call:",
+          btnWhatsappPrefix: "WhatsApp:"
+        },
+        ku: {
+          dir: "rtl",
+          lang: "ku",
+          pageTitle: "ڕێنمایێن پاراستنا قالبی جێگیرکرنێ یێ شەفاف (Retainer) - ELITE DENTAL CENTER (Duhok ~ Kro)",
+          logoAlt: "لۆگۆیێ ELITE DENTAL CENTER",
+          heroSubtitle: "ڕێنمایێن پاراستنا قالبی جێگیرکرنێ یێ شەفاف (Retainer)",
+          heroGuideBadge: "ڕێبەرێ نەخۆشی پشتی تەقویمێ",
+          sec1Step: "بەشێ ١",
+          sec1Title: "خشتێ دەمێ لبەرکرنێ",
+          sec1Lead: "قالبی جێگیرکرنێ یێ گرنگە بۆ پاراستنا جهێ ددانان و ئەنجامێ دووماهیێ یێ تەقویمێ بۆ ماوەیەکێ درێژ.",
+          phase1Hours: "٢٤ دەمژمێران د ڕۆژێ دا",
+          phase1Period: "سێ هەیڤێن ئێکێ",
+          phase1Desc: "٢٤ دەمژمێران د ڕۆژێ دا ل بەر بکە (بتنێ دەمێ خارنێ، ڤەخارنێ و فرچەکرنا ددانان ژ دەڤی دەربکە).",
+          phase2Hours: "١٢ دەمژمێران د ڕۆژێ دا",
+          phase2Period: "سێ هەیڤێن دووێ",
+          phase2Desc: "١٢ دەمژمێران د ڕۆژێ دا ل بەر بکە.",
+          phase3Hours: "٨ دەمژمێران د ڕۆژێ دا",
+          phase3Period: "پشتی ٦ هەیڤان",
+          phase3Desc: "٨ دەمژمێران د ڕۆژێ دا دەمێ نڤستنێ ل بەر بکە.",
+          sec2Step: "بەشێ ٢",
+          sec2Title: "شێوازێ پاقژکرنێ",
+          sec2Item1: "ڕۆژانە ب فرچەیەکا نەرم و ئاڤا سار یان تێنشیر بشۆ.",
+          sec2Item2: "ب چ شێوەیەکێ ئاڤا گەرم بکارنەئینە چونکی گەرمی قالبێ تێکدەت و قیاسێ وی دگوهۆڕیت.",
+          sec2Item3: "خۆ ژ مەعجونێ ددانان یێ زیانپەخش بپارێزە دا کو قالب شێوێ وێ ئانکو قیاسێ وێ و ڕوونییا وی نەچیت، و د شێی پاقژکەرێن تایبەت یێن قالبێن شەفاف بکاربینی.",
+          sec3Step: "بەشێ ٣",
+          sec3Title: "خارن و ڤەخارن",
+          sec3Item1: "بەری خارنێ یان ڤەخارنا ڤەخوارنێن گەرم، ڕەنگدار یان غازی قالبێ ژ دەڤی دەربکە (بتنێ ڤەخارنا ئاڤا سار یان تێنشیر دەمێ قالب ل بەر بیت د ڕێگەپێدایە).",
+          sec3Item2: "ددانێن خۆ فرچە بکە و قالبێ بشۆ پاشی بکە د دەڤێ دا.",
+          sec4Step: "بەشێ ٤",
+          sec4Title: "پاراستن و هەلگرتن",
+          sec4Item1: "هەر گاڤا قالب ژ دەڤی دەرکر، د قالکا وێ یا تایبەت دا هەلگرە و قالکا وێ ل گەل خۆ ببە هەر جهەکێ بچییێ.",
+          sec4Item2: "ب چ شێوەیەکێ قالبێ د کلینسێ دا نەپێچە دا کو ب خەلەتی نەهێتە هاڤێتن.",
+          sec4Item3: "قالکا د ناڤ ترۆمبێلێ دا ل بەر تیشکا ڕۆژێ یان نێزیک ژێدەرێ گەرمیێ نەهێلە، و ژ دەستێ زارۆک و گیانەوەران دوور بگرە.",
+          sec5Step: "بەشێ ٥",
+          sec5Title: "کەنگی پەیوەندیێ ب سەنتەری بکەی؟",
+          sec5Item1: "ئەگەر هەست کر قالب گەلەک یێ تەنگ بوویە یان ب تەمامی د جهێ خۆ دا یا جێگر نینە، ب زۆری پاڵ نەدە دا نەشکێت و ئێکسەر پەیوەندیێ ب مە بکە.",
+          sec5Item2: "دەمێ قالب بشکێت یان بەرزە ببیت، هیڤییە ئێکسەر تەلەفۆنێ بکە دا ب زووترین دەم قالبەکێ نوی بۆ تە چێکەین.",
+          sec5Item3: "چێکرنا قالبەکێ نوی (ل جهێ یێ شکەستی یان بەرزەبوویی) ب پارێ زێدەیە و پێشوەخت دهێتە دان.",
+          wishTitle: "ل گەل داخوازێن مە بۆ بەردەوامبوونا گرنژینا هەوە",
+          metaCenterLabel: "سەنتەر",
+          metaLocationLabel: "جهـ",
+          metaHoursLabel: "دەمێ دەوامێ",
+          metaHoursValue: "ژ شەمبیێ تا چوارشەمبیێ، ژ دەمژمێر ٣:٠٠ ئێڤاری تا ٨:٣٠ شەڤێ (پێنجشەمبی و ئەینی بێهنڤەدانە)",
+          metaPhoneLabel: "تەلەفۆن / واتساپ",
+          btnCallPrefix: "تەلەفۆن:",
+          btnWhatsappPrefix: "واتساپ:"
+        }
+      };
+
+      const buttons = document.querySelectorAll(".lang-btn[data-lang]");
+      const i18nNodes = document.querySelectorAll("[data-i18n]");
+      const logoImg = document.querySelector(".clinic-logo");
+
+      function applyLanguage(langCode) {
+        const dict = translations[langCode] || translations.ar;
+
+        document.documentElement.lang = dict.lang;
+        document.documentElement.dir = dict.dir;
+        document.title = dict.pageTitle;
+
+        if (logoImg) {
+          logoImg.alt = dict.logoAlt;
+        }
+
+        i18nNodes.forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        });
+
+        buttons.forEach(function (btn) {
+          const isActive = btn.getAttribute("data-lang") === langCode;
+          btn.classList.toggle("is-active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      applyLanguage("ar");
+    })();
+  </script>
 </body>
 </html>
